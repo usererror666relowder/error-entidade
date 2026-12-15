@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>USER ERRO 666</title>
+  <meta name="description" content="[USER_NOT_FOUND] // FALHA CRÍTICA :: 666">
+
+  <!-- Fonte Help Me via CDN (fallback) + Google Fonts (Cormorant Garamond, Nosifer & Share Tech Mono) -->
+  <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/help-me">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nosifer&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            voidBlack: '#040405',
+            bone: '#e2dcd5',
+            parchment: '#d6cfc7',
+            charcoalBorder: '#262222',
+            rustRed: '#8a1c1c',
+            crimsonGlow: '#5e1111'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Declaração @font-face local para HelpMe.ttf (atualizada automaticamente ao carregar arquivo) -->
+  <style id="custom-font-style">
+    @font-face {
+      font-family: 'HelpMeLocal';
+      src: url('./HelpMe.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+  </style>
+
+  <style>
+    :root {
+      --font-helpme: 'HelpMeLocal', 'Help Me', 'Nosifer', Georgia, serif;
+      --font-reading: 'Cormorant Garamond', Georgia, serif;
+      --font-mono: 'Share Tech Mono', monospace;
+      --cursor-x: 50vw;
+      --cursor-y: 30vh;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: #030304;
+      color: #d6cfc7;
+      font-family: var(--font-reading);
+      overflow-x: hidden;
+    }
+
+    /* 1. Camada da Imagem de Fundo (fundo.jpg) */
+    #bg-image-layer {
+      position: fixed;
+      inset: -2%;
+      width: 104%;
+      height: 104%;
+      z-index: 1;
+      background-image: url('./fundo.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      filter: contrast(1.18) brightness(0.68) saturate(0.75);
+      animation: analog-breathe 26s ease-in-out infinite alternate;
+      transition: opacity 0.8s ease;
+    }
+
+    @keyframes analog-breathe {
+      0% { transform: scale(1) translate(0, 0); }
+      50% { transform: scale(1.03) translate(-0.4%, 0.3%); }
+      100% { transform: scale(1.01) translate(0.4%, -0.3%); }
+    }
+
+    /* 2. Canvas Atmosférico de Fallback (Silhuetas, névoa e olhos chorando) */
+    #void-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      transition: opacity 0.8s ease;
+    }
+
+    /* 3. Vinheta Radial Pesada + Lanterna Suave que segue o cursor */
+    .vignette-lantern {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        radial-gradient(
+          circle 260px at var(--cursor-x) var(--cursor-y),
+          rgba(226, 220, 213, 0.035) 0%,
+          rgba(4, 4, 5, 0.45) 55%,
+          rgba(2, 2, 3, 0.88) 100%
+        ),
+        radial-gradient(
+          ellipse at 50% 42%,
+          rgba(0, 0, 0, 0.12) 0%,
+          rgba(0, 0, 0, 0.78) 68%,
+          rgba(1, 1, 2, 0.98) 100%
+        );
+    }
+
+    /* 4. Grão de Filme Sutil (Film Grain) */
+    .film-grain {
+      position: fixed;
+      inset: -50%;
+      width: 200%;
+      height: 200%;
+      z-index: 3;
+      pointer-events: none;
+      opacity: 0.05;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
+      animation: grain-shift 0.35s steps(2) infinite;
+    }
+
+    @keyframes grain-shift {
+      0% { transform: translate(0, 0); }
+      33% { transform: translate(-1.2%, 0.8%); }
+      66% { transform: translate(0.9%, -1.1%); }
+      100% { transform: translate(-0.4%, -0.4%); }
+    }
+
+    /* Tipografia Help Me e Filtro SVG de Carvão (#charcoal-etch) */
+    .font-helpme {
+      font-family: var(--font-helpme);
+      font-weight: normal;
+    }
+
+    .font-mono-tech {
+      font-family: var(--font-mono);
+    }
+
+    .title-charcoal {
+      font-family: var(--font-helpme);
+      font-weight: normal;
+      color: #e2dcd5;
+      letter-spacing: 0.05em;
+      line-height: 0.96;
+      filter: url(#charcoal-etch);
+      text-shadow:
+        0 4px 18px rgba(0, 0, 0, 0.98),
+        0 0 28px rgba(0, 0, 0, 0.95),
+        0 0 36px rgba(138, 28, 28, 0.32);
+      animation: subtle-flicker 8s infinite;
+    }
+
+    @keyframes subtle-flicker {
+      0%, 93%, 100% {
+        transform: translate(0, 0);
+        opacity: 1;
+      }
+      94% {
+        transform: translate(-2px, 1px);
+        opacity: 0.88;
+        text-shadow: -2px 0 rgba(138, 28, 28, 0.75), 2px 0 rgba(226, 220, 213, 0.3);
+      }
+      95% {
+        transform: translate(2px, -1px);
+        opacity: 0.96;
+      }
+      96% {
+        transform: translate(0, 0);
+        opacity: 1;
+      }
+    }
+
+    /* Pulso de Glitch Sincronizado com o Som de Erro */
+    .title-error-spike {
+      animation: error-spike-glitch 0.28s steps(2) !important;
+    }
+
+    @keyframes error-spike-glitch {
+      0% {
+        transform: translate(-4px, 2px) skewX(-4deg);
+        color: #ff4d4d;
+        text-shadow: 3px 0 rgba(138, 28, 28, 0.95), -3px 0 rgba(226, 220, 213, 0.7);
+      }
+      35% {
+        transform: translate(4px, -2px) skewX(3deg);
+        opacity: 0.72;
+      }
+      70% {
+        transform: translate(-2px, -1px);
+        color: #e2dcd5;
+      }
+      100% {
+        transform: translate(0, 0) skewX(0deg);
+        opacity: 1;
+      }
+    }
+
+    /* Estilização do Slider de Volume */
+    input[type="range"].void-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #1c191a;
+      height: 3px;
+      border-radius: 2px;
+      outline: none;
+    }
+
+    input[type="range"].void-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #8a1c1c;
+      border: 1px solid #e2dcd5;
+      cursor: pointer;
+    }
+
+    input[type="range"].void-slider::-moz-range-thumb {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #8a1c1c;
+      border: 1px solid #e2dcd5;
+      cursor: pointer;
+    }
+
+    /* Bloco de Leitura Sombrio e Translúcido */
+    .reading-sanctuary {
+      background: rgba(7, 7, 9, 0.84);
+      border: 1px solid #262222;
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      box-shadow:
+        0 25px 65px rgba(0, 0, 0, 0.95),
+        inset 0 0 35px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Estilização exata da tipografia de leitura */
+    .essay-body p {
+      font-family: var(--font-reading);
+      font-size: 1.15rem;
+      line-height: 1.85;
+      color: #d6cfc7;
+      margin: 0;
+      text-align: left;
+    }
+
+    /* Letra Capitular (Drop-Cap) na fonte Help Me no primeiro parágrafo */
+    .essay-body p.has-dropcap::first-letter {
+      font-family: var(--font-helpme);
+      float: left;
+      font-size: 3.65rem;
+      line-height: 0.82;
+      padding-top: 0.15rem;
+      padding-right: 0.65rem;
+      padding-bottom: 0.1rem;
+      color: #e2dcd5;
+      text-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.95),
+        0 0 18px rgba(138, 28, 28, 0.45);
+    }
+
+    /* Separador discreto entre parágrafos */
+    .paragraph-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 1.55rem 0;
+      opacity: 0.35;
+    }
+
+    .paragraph-divider::before,
+    .paragraph-divider::after {
+      content: "";
+      height: 1px;
+      width: 3.2rem;
+      background: linear-gradient(90deg, transparent, #5c5353, transparent);
+    }
+
+    .paragraph-divider span {
+      margin: 0 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.25em;
+      color: #8c827a;
+    }
+
+    /* Botão Único do GitHub */
+    .github-relic-btn {
+      background: rgba(10, 9, 11, 0.88);
+      border: 1px solid #2e2828;
+      color: #e2dcd5;
+      transition: all 0.28s ease;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
+    }
+
+    .github-relic-btn:hover {
+      background: rgba(24, 11, 11, 0.94);
+      border-color: #8a1c1c;
+      color: #ffffff;
+      box-shadow:
+        0 12px 34px rgba(0, 0, 0, 0.95),
+        0 0 22px rgba(138, 28, 28, 0.38);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="selection:bg-rustRed selection:text-bone">
+
+  <!-- Filtro SVG de Corrosão/Arranhão em Carvão (#charcoal-etch) -->
+  <svg width="0" height="0" class="hidden" aria-hidden="true">
+    <defs>
+      <filter id="charcoal-etch" x="-8%" y="-8%" width="116%" height="116%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.055" numOctaves="2" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.4" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Camadas de Fundo e Atmosfera -->
+  <canvas id="void-canvas"></canvas>
+  <div id="bg-image-layer"></div>
+  <div class="vignette-lantern"></div>
+  <div class="film-grain"></div>
+
+  <!-- =====================================================================
+       CONTROLE DE ÁUDIO PROCEDURAL (CHIADO + PULSO DE ERRO) - TOPO DIREITO
+       ===================================================================== -->
+  <aside
+    aria-label="Controle de Áudio Atmosférico"
+    class="fixed top-3 right-3 z-40 flex flex-wrap items-center justify-end gap-1.5 bg-[#070709]/90 border border-charcoalBorder px-2.5 py-1.5 rounded shadow-2xl backdrop-blur-md"
+  >
+    <button
+      id="btn-audio-toggle"
+      type="button"
+      class="cursor-pointer inline-flex items-center gap-2 font-mono-tech text-[11px] tracking-[0.16em] text-bone hover:text-white transition-colors"
+      title="Ativar ou silenciar chiado analógico e sons de erro"
+    >
+      <span id="audio-led" class="inline-block w-1.5 h-1.5 rounded-full bg-parchment/40"></span>
+      <span id="audio-status-text">[ SOM: ATIVAR CHIADO ]</span>
+    </button>
+
+    <div class="hidden sm:flex items-center gap-1.5 pl-1.5 border-l border-charcoalBorder">
+      <label for="audio-volume-slider" class="sr-only">Volume do Chiado</label>
+      <input
+        id="audio-volume-slider"
+        type="range"
+        min="0"
+        max="100"
+        value="45"
+        title="Volume do ambiente"
+        class="void-slider w-14"
+      >
+    </div>
+
+    <button
+      id="btn-trigger-glitch-sound"
+      type="button"
+      class="cursor-pointer font-mono-tech text-[10px] tracking-wider px-1.5 py-0.5 rounded bg-rustRed/25 hover:bg-rustRed/55 text-parchment/90 hover:text-bone border border-rustRed/50 transition-colors"
+      title="Disparar pulso de erro corrompido"
+    >
+      [ ⚡ ERRO ]
+    </button>
+  </aside>
+
+  <!-- =====================================================================
+       CONTAINER CENTRAL
+       ===================================================================== -->
+  <main class="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 pt-14 sm:pt-12 pb-20 flex flex-col items-center">
+
+    <!-- 3. CABEÇALHO DE ERRO COMPACTO -->
+    <header class="w-full text-center mb-7">
+      <div class="inline-flex items-center justify-center gap-2 font-mono-tech text-xs sm:text-[13px] tracking-[0.22em] text-parchment/85 mb-4">
+        <span class="inline-block w-1.5 h-1.5 rounded-full bg-rustRed animate-pulse"></span>
+        <span>[USER_NOT_FOUND] // FALHA CRÍTICA :: 666</span>
+      </div>
+
+      <h1 id="main-horror-title" class="title-charcoal text-5xl sm:text-7xl select-none my-1">
+        USER ERRO 666
+      </h1>
+
+      <!-- Barra de Status Fina e Minimalista travada em 66.6% -->
+      <div class="max-w-md mx-auto mt-5">
+        <div class="flex items-center justify-between font-mono-tech text-[11px] tracking-[0.2em] text-parchment/75 mb-1.5">
+          <span>66.6% — REGISTRO CORROMPIDO</span>
+          <span class="text-rustRed">0x666</span>
+        </div>
+        <div class="w-full h-1.5 bg-black/90 border border-charcoalBorder overflow-hidden">
+          <div class="h-full bg-bone/75 relative" style="width: 66.6%;">
+            <span class="absolute right-0 top-0 bottom-0 w-1.5 bg-rustRed animate-pulse"></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 4. TEXTO CENTRAL (EXATO, SEM ALTERAR NENHUMA PALAVRA) -->
+    <article class="reading-sanctuary w-full rounded-md px-6 py-8 sm:px-10 sm:py-10">
+      <div class="essay-body">
+        <p class="has-dropcap">A vida nada mais é do que uma sala de espera mal iluminada, onde todos nós somos cadáveres adiados tentando disfarçar o cheiro do tempo com rotina, pressa e orgulho. Cada segundo que passa não é um presente; é uma mordida silenciosa que a morte dá na nossa carne, devorando aos poucos o brilho dos olhos, a firmeza das mãos e a memória daqueles que juramos nunca esquecer.</p>
+
+        <div class="paragraph-divider" aria-hidden="true"><span>†</span></div>
+
+        <p>O verdadeiro terror da existência não está nos monstros escondidos no escuro, mas na cegueira confortável de achar que as pessoas ao nosso redor são eternas. Olhe bem para quem divide a mesa com você hoje. Debaixo da pele que sorri, existe um crânio esperando a sua vez. A voz que às vezes te irrita no corredor de casa, o amigo que manda mensagens em horários inconvenientes, o parente que insiste em conselhos repetidos — todos eles estão sangrando tempo, segundo após segundo, rumo ao mesmo silêncio absoluto.</p>
+
+        <div class="paragraph-divider" aria-hidden="true"><span>†</span></div>
+
+        <p>A família e os amigos são as únicas fogueiras acesas no meio de um cemitério gelado. O sangue que nos une e os laços que escolhemos construir são o único abrigo real contra a indiferença brutal do universo. No entanto, tratamos esses vínculos como se fossem feitos de pedra, quando na verdade são feitos de vidro fino e carne perecível. Guardamos desculpas para amanhã, adiamos abraços por vaidade e trocamos a presença de quem amamos por telas frias e problemas que, daqui a cem anos, não passarão de pó.</p>
+
+        <div class="paragraph-divider" aria-hidden="true"><span>†</span></div>
+
+        <p>Não há nada mais macabro do que o eco de uma casa vazia ou o peso de um caixão descendo à terra carregando tudo o que você nunca disse. A solidão mais cruel não é a de quem nunca teve ninguém, mas a de quem teve uma família inteira e amigos leais ao alcance das mãos, e só percebeu o valor desse calor quando restou apenas o frio da lápide para conversar.</p>
+
+        <div class="paragraph-divider" aria-hidden="true"><span>†</span></div>
+
+        <p>Ame, perdoe e faça morada no coração dos seus enquanto ainda há pulso, porque a morte não avisa quando vai apagar a luz — e não existe assombração pior do que o remorso de sobreviver a quem você deixou de abraçar.</p>
+      </div>
+    </article>
+
+    <!-- 5. CONEXÃO ÚNICA (APENAS GITHUB) -->
+    <div class="mt-8 flex flex-col items-center">
+      <a
+        id="github-profile-link"
+        href="https://github.com/SEU-USUARIO"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="github-relic-btn group inline-flex items-center gap-3.5 px-7 py-3.5 rounded"
+      >
+        <svg class="w-5 h-5 text-parchment/80 group-hover:text-bone transition-colors" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+        </svg>
+        <span id="github-profile-label" class="font-helpme text-xl tracking-[0.14em] pt-0.5">
+          GITHUB
+        </span>
+        <span class="font-mono-tech text-xs text-parchment/50 group-hover:text-rustRed transition-colors">
+          // 0x666
+        </span>
+      </a>
+    </div>
+
+  </main>
+
+  <!-- =====================================================================
+       MODAL ESTILIZADO PARA EDITAR URL DO GITHUB (SUBSTITUI PROMPT NATIVO)
+       ===================================================================== -->
+  <div
+    id="github-modal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-github-title"
+  >
+    <div class="w-full max-w-md bg-[#09090b] border border-charcoalBorder rounded-md p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-charcoalBorder pb-2.5">
+        <h2 id="modal-github-title" class="font-mono-tech text-xs tracking-[0.2em] text-bone uppercase">
+          [ CONFIGURAR LINK GITHUB ]
+        </h2>
+        <button
+          id="btn-close-modal"
+          type="button"
+          class="cursor-pointer font-mono-tech text-xs text-parchment/60 hover:text-bone"
+        >
+          [ X ]
+        </button>
+      </div>
+
+      <div class="space-y-2">
+        <label for="input-github-url" class="block font-mono-tech text-[11px] tracking-wider text-parchment/75">
+          URL DO SEU PERFIL NO GITHUB:
+        </label>
+        <input
+          id="input-github-url"
+          type="url"
+          placeholder="https://github.com/seu-usuario"
+          class="w-full px-3 py-2 rounded bg-black border border-charcoalBorder focus:border-rustRed focus:outline-none font-mono-tech text-xs text-bone"
+        >
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button
+          id="btn-cancel-modal"
+          type="button"
+          class="cursor-pointer font-mono-tech text-[11px] tracking-wider px-3 py-1.5 rounded border border-charcoalBorder text-parchment/75 hover:text-bone"
+        >
+          [ CANCELAR ]
+        </button>
+        <button
+          id="btn-save-github"
+          type="button"
+          class="cursor-pointer font-mono-tech text-[11px] tracking-wider px-3.5 py-1.5 rounded bg-rustRed/40 hover:bg-rustRed/70 border border-rustRed text-bone"
+        >
+          [ SALVAR LINK ]
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       6. PAINEL DE CONFIGURAÇÃO E EXPORTAÇÃO (CANTO INFERIOR DIREITO)
+       ===================================================================== -->
+  <aside id="config-dock" class="fixed bottom-3 right-3 z-40 flex flex-col items-end gap-1.5">
+    <input id="input-bg-file" type="file" accept="image/*" class="hidden">
+    <input id="input-font-file" type="file" accept=".ttf,.otf,.woff,.woff2" class="hidden">
+
+    <div
+      id="config-controls"
+      class="flex flex-wrap items-center justify-end gap-1.5 bg-[#070709]/95 border border-charcoalBorder p-1.5 rounded shadow-2xl backdrop-blur-md"
+    >
+      <button
+        id="btn-load-bg"
+        type="button"
+        class="cursor-pointer font-mono-tech text-[11px] tracking-wider px-2.5 py-1.5 rounded bg-white/5 hover:bg-white/10 text-bone border border-charcoalBorder transition-colors"
+      >
+        [ + FUNDO.JPG ]
+      </button>
+
+      <button
+        id="btn-load-font"
+        type="button"
+        class="cursor-pointer font-mono-tech text-[11px] tracking-wider px-2.5 py-1.5 rounded bg-white/5 hover:bg-white/10 text-bone border border-charcoalBorder transition-colors"
+      >
+        [ + HELPME.TTF ]
+      </button>
+
+      <button
+        id="btn-edit-github"
+        type="button"
+        class="cursor-pointer font-mono-tech text-[11px] tracking-wider px-2.5 py-1.5 rounded bg-white/5 hover:bg-white/10 text-bone border border-charcoalBorder transition-colors"
+      >
+        [ ✎ LINK GITHUB ]
+      </button>
+
+      <button
+        id="btn-download-html"
+        type="button"
+        class="cursor-pointer font-mono-tech text-[11px] tracking-wider px-2.5 py-1.5 rounded bg-rustRed/35 hover:bg-rustRed/60 text-bone border border-rustRed/80 transition-colors"
+      >
+        [ ↓ BAIXAR INDEX.HTML ]
+      </button>
+
+      <button
+        id="btn-hide-dock"
+        type="button"
+        class="cursor-pointer font-mono-tech text-[11px] tracking-wider px-2.5 py-1.5 rounded text-parchment/60 hover:text-bone transition-colors"
+      >
+        [ OCULTAR PAINEL ]
+      </button>
+    </div>
+
+    <!-- Botão discreto caso o usuário oculte o painel na visualização atual -->
+    <button
+      id="btn-show-dock"
+      type="button"
+      class="hidden cursor-pointer font-mono-tech text-[10px] tracking-widest px-2.5 py-1 rounded bg-black/80 border border-charcoalBorder text-parchment/50 hover:text-bone"
+    >
+      [ + ]
+    </button>
+  </aside>
+
+  <!-- =====================================================================
+       SCRIPT DE CONFIGURAÇÃO, ATMOSFERA E EXPORTAÇÃO
+       ===================================================================== -->
+  <script>
+    const CONFIG = {
+      githubUrl: "https://github.com/SEU-USUARIO",
+      githubLabel: "GITHUB",
+      defaultVolume: 0.45
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      aplicarConfiguracaoGithub();
+      configurarLanternaCursor();
+      iniciarCanvasAtmosferico();
+      iniciarMotorAudioProcedural();
+      configurarPainelExportacao();
+    });
+
+    function aplicarConfiguracaoGithub() {
+      const linkEl = document.getElementById("github-profile-link");
+      const labelEl = document.getElementById("github-profile-label");
+      if (linkEl) linkEl.href = CONFIG.githubUrl;
+      if (labelEl) labelEl.textContent = CONFIG.githubLabel;
+    }
+
+    // Lanterna suave que acompanha o ponteiro / toque
+    function configurarLanternaCursor() {
+      const root = document.documentElement;
+
+      window.addEventListener("mousemove", (e) => {
+        root.style.setProperty("--cursor-x", `${e.clientX}px`);
+        root.style.setProperty("--cursor-y", `${e.clientY}px`);
+      });
+
+      window.addEventListener("touchmove", (e) => {
+        if (e.touches && e.touches.length > 0) {
+          root.style.setProperty("--cursor-x", `${e.touches[0].clientX}px`);
+          root.style.setProperty("--cursor-y", `${e.touches[0].clientY}px`);
+        }
+      }, { passive: true });
+    }
+
+    // Canvas de fallback: silhuetas na névoa, olhos pálidos piscando e chorando rastros claros
+    function iniciarCanvasAtmosferico() {
+      const canvas = document.getElementById("void-canvas");
+      const ctx = canvas.getContext("2d");
+
+      // Se ./fundo.jpg carregar com sucesso no servidor/GitHub Pages, oculta o fallback
+      const probe = new Image();
+      probe.onload = () => {
+        canvas.style.opacity = "0";
+      };
+      probe.src = "./fundo.jpg";
+
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener("resize", () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      // Vultos difusos na névoa com olhos brancos e lágrimas pálidas
+      const vultos = [
+        { rx: 0.14, ry: 0.24, scale: 0.85, chora: false, blinkTimer: 110, fechado: false },
+        { rx: 0.28, ry: 0.19, scale: 1.0,  chora: true,  blinkTimer: 210, fechado: false },
+        { rx: 0.41, ry: 0.15, scale: 0.92, chora: false, blinkTimer: 65,  fechado: false },
+        { rx: 0.56, ry: 0.13, scale: 0.88, chora: false, blinkTimer: 170, fechado: false },
+        { rx: 0.70, ry: 0.18, scale: 1.02, chora: false, blinkTimer: 250, fechado: false },
+        { rx: 0.84, ry: 0.14, scale: 0.90, chora: false, blinkTimer: 140, fechado: false },
+        { rx: 0.59, ry: 0.27, scale: 0.95, chora: true,  blinkTimer: 190, fechado: false },
+        { rx: 0.19, ry: 0.34, scale: 0.86, chora: true,  blinkTimer: 95,  fechado: false },
+        { rx: 0.52, ry: 0.62, scale: 0.82, chora: false, blinkTimer: 230, fechado: false },
+        { rx: 0.75, ry: 0.74, scale: 1.12, chora: true,  blinkTimer: 155, fechado: false }
+      ];
+
+      // Cinzas / poeira flutuante
+      const cinzas = Array.from({ length: 34 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: 0.6 + Math.random() * 1.4,
+        vy: -0.1 - Math.random() * 0.25,
+        vx: (Math.random() - 0.5) * 0.2,
+        alpha: 0.1 + Math.random() * 0.24
+      }));
+
+      function render() {
+        ctx.fillStyle = "#040405";
+        ctx.fillRect(0, 0, width, height);
+
+        // Névoa de carvão no fundo
+        const fog = ctx.createRadialGradient(
+          width * 0.5,
+          height * 0.28,
+          30,
+          width * 0.5,
+          height * 0.5,
+          Math.max(width, height) * 0.75
+        );
+        fog.addColorStop(0, "rgba(52, 50, 48, 0.28)");
+        fog.addColorStop(0.55, "rgba(20, 19, 19, 0.16)");
+        fog.addColorStop(1, "rgba(3, 3, 4, 0.98)");
+        ctx.fillStyle = fog;
+        ctx.fillRect(0, 0, width, height);
+
+        // Desenha cada silhueta difusa + olhos brancos pálidos + rastros de lágrimas
+        vultos.forEach((v) => {
+          const cx = v.rx * width;
+          const cy = v.ry * height;
+          const s = v.scale;
+
+          // Silhueta sombria esfumaçada
+          const bodyGrad = ctx.createRadialGradient(cx, cy + 45 * s, 8 * s, cx, cy + 65 * s, 95 * s);
+          bodyGrad.addColorStop(0, "rgba(2, 2, 3, 0.96)");
+          bodyGrad.addColorStop(0.65, "rgba(5, 5, 6, 0.72)");
+          bodyGrad.addColorStop(1, "rgba(5, 5, 6, 0)");
+          ctx.fillStyle = bodyGrad;
+          ctx.beginPath();
+          ctx.ellipse(cx, cy + 65 * s, 48 * s, 115 * s, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Cabeça da sombra
+          const headGrad = ctx.createRadialGradient(cx, cy, 4 * s, cx, cy, 34 * s);
+          headGrad.addColorStop(0, "rgba(1, 1, 2, 0.98)");
+          headGrad.addColorStop(0.7, "rgba(4, 4, 5, 0.82)");
+          headGrad.addColorStop(1, "rgba(4, 4, 5, 0)");
+          ctx.fillStyle = headGrad;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 34 * s, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Ciclo lento de piscar
+          v.blinkTimer -= 1;
+          if (v.blinkTimer <= 0) {
+            v.fechado = !v.fechado;
+            v.blinkTimer = v.fechado ? 10 : 180 + Math.random() * 260;
+          }
+
+          const eyeOffset = 10.5 * s;
+          const leftEyeX = cx - eyeOffset;
+          const rightEyeX = cx + eyeOffset;
+
+          // Rastros claros chorando abaixo dos olhos
+          if (v.chora) {
+            [leftEyeX, rightEyeX].forEach((ex) => {
+              const tearGrad = ctx.createLinearGradient(ex, cy + 2 * s, ex, cy + 48 * s);
+              tearGrad.addColorStop(0, "rgba(226, 220, 213, 0.55)");
+              tearGrad.addColorStop(0.5, "rgba(214, 207, 199, 0.2)");
+              tearGrad.addColorStop(1, "rgba(214, 207, 199, 0)");
+              ctx.strokeStyle = tearGrad;
+              ctx.lineWidth = 1.6 * s;
+              ctx.beginPath();
+              ctx.moveTo(ex, cy + 2 * s);
+              ctx.lineTo(ex + (Math.random() - 0.5) * 0.4, cy + 48 * s);
+              ctx.stroke();
+            });
+          }
+
+          // Olhos brancos pálidos
+          if (!v.fechado) {
+            ctx.save();
+            ctx.fillStyle = "rgba(232, 227, 220, 0.85)";
+            ctx.shadowColor = "rgba(232, 227, 220, 0.9)";
+            ctx.shadowBlur = 10;
+
+            ctx.beginPath();
+            ctx.ellipse(leftEyeX, cy, 2.6 * s, 2.0 * s, -0.1, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.ellipse(rightEyeX, cy, 2.6 * s, 2.0 * s, 0.1, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        });
+
+        // Poeira flutuante
+        cinzas.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -5) {
+            p.y = height + 5;
+            p.x = Math.random() * width;
+          }
+          ctx.fillStyle = `rgba(195, 188, 180, ${p.alpha})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        requestAnimationFrame(render);
+      }
+
+      render();
+    }
+
+    // =====================================================================
+    // MOTOR DE ÁUDIO PROCEDURAL (CHIADO ANALÓGICO + SUB-BASS + PULSOS DE ERRO)
+    // =====================================================================
+    function iniciarMotorAudioProcedural() {
+      const btnToggle = document.getElementById("btn-audio-toggle");
+      const statusText = document.getElementById("audio-status-text");
+      const audioLed = document.getElementById("audio-led");
+      const volumeSlider = document.getElementById("audio-volume-slider");
+      const btnPulseError = document.getElementById("btn-trigger-glitch-sound");
+      const mainTitle = document.getElementById("main-horror-title");
+
+      let audioCtx = null;
+      let masterGain = null;
+      let isPlaying = false;
+      let userMuted = false;
+      let errorLoopTimeout = null;
+      let crackleLoopTimeout = null;
+
+      function atualizarUI(ativo) {
+        if (ativo) {
+          statusText.textContent = "[ SOM: CHIADO ON ]";
+          audioLed.classList.remove("bg-parchment/40");
+          audioLed.classList.add("bg-rustRed", "animate-pulse");
+        } else {
+          statusText.textContent = "[ SOM: ATIVAR CHIADO ]";
+          audioLed.classList.remove("bg-rustRed", "animate-pulse");
+          audioLed.classList.add("bg-parchment/40");
+        }
+      }
+
+      // Gera buffer de ruído rosa/marrom orgânico para chiado de fita / CRT
+      function criarBufferRuidoAnalogico(ctx, duracaoSegundos = 4) {
+        const sampleRate = ctx.sampleRate;
+        const length = sampleRate * duracaoSegundos;
+        const buffer = ctx.createBuffer(1, length, sampleRate);
+        const data = buffer.getChannelData(0);
+
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        let lastOut = 0;
+
+        for (let i = 0; i < length; i++) {
+          const white = Math.random() * 2 - 1;
+
+          // Filtro Paul Kellet para ruído rosa
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          const pink = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.04;
+          b6 = white * 0.115926;
+
+          // Mistura com ruído marrom para corpo quente de fita magnética
+          const brown = (lastOut + 0.02 * white) / 1.02;
+          lastOut = brown;
+
+          data[i] = pink * 0.65 + brown * 0.85;
+        }
+        return buffer;
+      }
+
+      function construirGrafoAudio() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return false;
+
+        audioCtx = new AudioContextClass();
+
+        // Ganho Mestre controlado pelo slider
+        masterGain = audioCtx.createGain();
+        const volInicial = (Number(volumeSlider.value) / 100) * 0.55;
+        masterGain.gain.setValueAtTime(volInicial, audioCtx.currentTime);
+        masterGain.connect(audioCtx.destination);
+
+        // 1. Camada de Chiado Analógico Contínuo (Estática de Fita / CRT)
+        const noiseSource = audioCtx.createBufferSource();
+        noiseSource.buffer = criarBufferRuidoAnalogico(audioCtx, 5);
+        noiseSource.loop = true;
+
+        const bandpass = audioCtx.createBiquadFilter();
+        bandpass.type = "bandpass";
+        bandpass.frequency.setValueAtTime(1450, audioCtx.currentTime);
+        bandpass.Q.setValueAtTime(0.65, audioCtx.currentTime);
+
+        const lowpass = audioCtx.createBiquadFilter();
+        lowpass.type = "lowpass";
+        lowpass.frequency.setValueAtTime(3600, audioCtx.currentTime);
+
+        const hissGain = audioCtx.createGain();
+        hissGain.gain.setValueAtTime(0.32, audioCtx.currentTime);
+
+        // LFO lento para modular suavemente a frequência do chiado (respiração analógica)
+        const lfo = audioCtx.createOscillator();
+        lfo.type = "sine";
+        lfo.frequency.setValueAtTime(0.14, audioCtx.currentTime);
+        const lfoDepth = audioCtx.createGain();
+        lfoDepth.gain.setValueAtTime(380, audioCtx.currentTime);
+        lfo.connect(lfoDepth);
+        lfoDepth.connect(bandpass.frequency);
+
+        noiseSource.connect(bandpass);
+        bandpass.connect(lowpass);
+        lowpass.connect(hissGain);
+        hissGain.connect(masterGain);
+
+        noiseSource.start();
+        lfo.start();
+
+        // 2. Zumbido Elétrico Grave de Fundo (Drone Sub-Bass 55Hz + 60Hz)
+        const droneSub = audioCtx.createOscillator();
+        droneSub.type = "sawtooth";
+        droneSub.frequency.setValueAtTime(55, audioCtx.currentTime);
+
+        const droneHum = audioCtx.createOscillator();
+        droneHum.type = "sine";
+        droneHum.frequency.setValueAtTime(60, audioCtx.currentTime);
+
+        const droneFilter = audioCtx.createBiquadFilter();
+        droneFilter.type = "lowpass";
+        droneFilter.frequency.setValueAtTime(115, audioCtx.currentTime);
+
+        const droneGain = audioCtx.createGain();
+        droneGain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+
+        droneSub.connect(droneFilter);
+        droneHum.connect(droneFilter);
+        droneFilter.connect(droneGain);
+        droneGain.connect(masterGain);
+
+        droneSub.start();
+        droneHum.start();
+
+        return true;
+      }
+
+      // Micro-estalos aleatórios de vinil/fita antiga
+      function agendarEstalosEstatica() {
+        clearTimeout(crackleLoopTimeout);
+        const proximo = 900 + Math.random() * 2800;
+
+        crackleLoopTimeout = setTimeout(() => {
+          if (isPlaying && audioCtx && audioCtx.state === "running") {
+            dispararEstaloCurto();
+          }
+          agendarEstalosEstatica();
+        }, proximo);
+      }
+
+      function dispararEstaloCurto() {
+        if (!audioCtx || !masterGain) return;
+        const now = audioCtx.currentTime;
+        const dur = 0.018 + Math.random() * 0.025;
+        const buf = audioCtx.createBuffer(1, Math.floor(audioCtx.sampleRate * dur), audioCtx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < data.length; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (data.length * 0.3));
+        }
+
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf;
+
+        const hp = audioCtx.createBiquadFilter();
+        hp.type = "highpass";
+        hp.frequency.setValueAtTime(1800, now);
+
+        const g = audioCtx.createGain();
+        g.gain.setValueAtTime(0.22 + Math.random() * 0.18, now);
+
+        src.connect(hp);
+        hp.connect(g);
+        g.connect(masterGain);
+        src.start(now);
+      }
+
+      // Pulso de Erro Corrompido (rajada de interferência + bipe grave distorcido + glitch no título)
+      function dispararPulsoErro(sincronizarVisual = true) {
+        if (!audioCtx || !masterGain || audioCtx.state !== "running") return;
+
+        const now = audioCtx.currentTime;
+        const duracao = 0.24 + Math.random() * 0.22;
+
+        // A) Rajada de estática digital saturada
+        const noiseLen = Math.floor(audioCtx.sampleRate * duracao);
+        const noiseBuf = audioCtx.createBuffer(1, noiseLen, audioCtx.sampleRate);
+        const channel = noiseBuf.getChannelData(0);
+        let stepSample = 0;
+        const hold = 6 + Math.floor(Math.random() * 14); // Efeito bitcrush / sample-and-hold
+
+        for (let i = 0; i < noiseLen; i++) {
+          if (i % hold === 0) {
+            stepSample = Math.random() * 2 - 1;
+          }
+          channel[i] = stepSample;
+        }
+
+        const burstSrc = audioCtx.createBufferSource();
+        burstSrc.buffer = noiseBuf;
+
+        const burstFilter = audioCtx.createBiquadFilter();
+        burstFilter.type = "bandpass";
+        burstFilter.frequency.setValueAtTime(900 + Math.random() * 1400, now);
+        burstFilter.Q.setValueAtTime(2.4, now);
+
+        const burstGain = audioCtx.createGain();
+        burstGain.gain.setValueAtTime(0.001, now);
+        burstGain.gain.linearRampToValueAtTime(0.38, now + 0.02);
+        burstGain.gain.exponentialRampToValueAtTime(0.001, now + duracao);
+
+        burstSrc.connect(burstFilter);
+        burstFilter.connect(burstGain);
+        burstGain.connect(masterGain);
+        burstSrc.start(now);
+
+        // B) Bipe de falha grave com queda de pitch (pitch-drop corrompido)
+        const errOsc = audioCtx.createOscillator();
+        errOsc.type = Math.random() > 0.5 ? "sawtooth" : "square";
+        const startFreq = 135 + Math.random() * 90;
+        errOsc.frequency.setValueAtTime(startFreq, now);
+        errOsc.frequency.exponentialRampToValueAtTime(42, now + duracao);
+
+        const errFilter = audioCtx.createBiquadFilter();
+        errFilter.type = "lowpass";
+        errFilter.frequency.setValueAtTime(680, now);
+
+        const errGain = audioCtx.createGain();
+        errGain.gain.setValueAtTime(0.001, now);
+        errGain.gain.linearRampToValueAtTime(0.24, now + 0.015);
+        errGain.gain.exponentialRampToValueAtTime(0.001, now + duracao);
+
+        errOsc.connect(errFilter);
+        errFilter.connect(errGain);
+        errGain.connect(masterGain);
+
+        errOsc.start(now);
+        errOsc.stop(now + duracao + 0.02);
+
+        // C) Micro-glitch visual sincronizado no título USER ERRO 666
+        if (sincronizarVisual && mainTitle) {
+          mainTitle.classList.remove("title-error-spike");
+          void mainTitle.offsetWidth; // força reflow
+          mainTitle.classList.add("title-error-spike");
+          setTimeout(() => {
+            mainTitle.classList.remove("title-error-spike");
+          }, 300);
+        }
+      }
+
+      // Agenda pulsos intermitentes de erro a cada 6 a 16 segundos
+      function agendarPulsosDeErro() {
+        clearTimeout(errorLoopTimeout);
+        const intervaloMs = 6000 + Math.random() * 10000;
+
+        errorLoopTimeout = setTimeout(() => {
+          if (isPlaying && audioCtx && audioCtx.state === "running") {
+            dispararPulsoErro(true);
+          }
+          agendarPulsosDeErro();
+        }, intervaloMs);
+      }
+
+      async function ativarAudio() {
+        if (userMuted) return;
+
+        if (!audioCtx) {
+          const ok = construirGrafoAudio();
+          if (!ok) return;
+        }
+
+        if (audioCtx.state === "suspended") {
+          try {
+            await audioCtx.resume();
+          } catch (e) {
+            return;
+          }
+        }
+
+        if (audioCtx.state === "running") {
+          isPlaying = true;
+          atualizarUI(true);
+          agendarEstalosEstatica();
+          agendarPulsosDeErro();
+        }
+      }
+
+      async function alternarAudio() {
+        if (!audioCtx) {
+          userMuted = false;
+          await ativarAudio();
+          if (isPlaying) dispararPulsoErro(true);
+          return;
+        }
+
+        if (audioCtx.state === "running") {
+          await audioCtx.suspend();
+          isPlaying = false;
+          userMuted = true;
+          clearTimeout(errorLoopTimeout);
+          clearTimeout(crackleLoopTimeout);
+          atualizarUI(false);
+        } else {
+          userMuted = false;
+          await audioCtx.resume();
+          isPlaying = true;
+          atualizarUI(true);
+          agendarEstalosEstatica();
+          agendarPulsosDeErro();
+          dispararPulsoErro(true);
+        }
+      }
+
+      // Botão principal ligar/desligar
+      btnToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        alternarAudio();
+      });
+
+      // Controle de volume suave
+      volumeSlider.addEventListener("input", () => {
+        if (masterGain && audioCtx) {
+          const novoVol = (Number(volumeSlider.value) / 100) * 0.55;
+          masterGain.gain.setTargetAtTime(novoVol, audioCtx.currentTime, 0.05);
+        }
+      });
+
+      // Botão para testar manualmente um pulso de erro
+      btnPulseError.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        if (!isPlaying) {
+          userMuted = false;
+          await ativarAudio();
+        }
+        dispararPulsoErro(true);
+      });
+
+      // Tenta iniciar automaticamente no carregamento (caso o navegador permita)
+      ativarAudio();
+
+      // Desbloqueia e inicia na primeira interação do usuário com a página
+      const desbloquearNaInteracao = async () => {
+        if (!isPlaying && !userMuted) {
+          await ativarAudio();
+        }
+        if (isPlaying) {
+          window.removeEventListener("pointerdown", desbloquearNaInteracao);
+          window.removeEventListener("keydown", desbloquearNaInteracao);
+        }
+      };
+
+      window.addEventListener("pointerdown", desbloquearNaInteracao);
+      window.addEventListener("keydown", desbloquearNaInteracao);
+    }
+
+    // =====================================================================
+    // PAINEL DE CONFIGURAÇÃO E EXPORTAÇÃO PARA GITHUB PAGES
+    // =====================================================================
+    function configurarPainelExportacao() {
+      const btnLoadBg = document.getElementById("btn-load-bg");
+      const inputBgFile = document.getElementById("input-bg-file");
+      const bgLayer = document.getElementById("bg-image-layer");
+      const canvas = document.getElementById("void-canvas");
+
+      const btnLoadFont = document.getElementById("btn-load-font");
+      const inputFontFile = document.getElementById("input-font-file");
+      const customFontStyle = document.getElementById("custom-font-style");
+
+      const btnEditGithub = document.getElementById("btn-edit-github");
+      const githubModal = document.getElementById("github-modal");
+      const inputGithubUrl = document.getElementById("input-github-url");
+      const btnSaveGithub = document.getElementById("btn-save-github");
+      const btnCancelModal = document.getElementById("btn-cancel-modal");
+      const btnCloseModal = document.getElementById("btn-close-modal");
+
+      const btnDownloadHtml = document.getElementById("btn-download-html");
+      const configControls = document.getElementById("config-controls");
+      const btnHideDock = document.getElementById("btn-hide-dock");
+      const btnShowDock = document.getElementById("btn-show-dock");
+
+      // 1. Carregar imagem fundo.jpg em Base64
+      btnLoadBg.addEventListener("click", () => inputBgFile.click());
+
+      inputBgFile.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          bgLayer.style.backgroundImage = `url('${ev.target.result}')`;
+          canvas.style.opacity = "0";
+          btnLoadBg.textContent = "[ ✓ FUNDO.JPG ]";
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // 2. Carregar fonte HelpMe.ttf em Base64
+      btnLoadFont.addEventListener("click", () => inputFontFile.click());
+
+      inputFontFile.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          customFontStyle.textContent = `
+    @font-face {
+      font-family: 'HelpMeLocal';
+      src: url('${ev.target.result}') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+          `;
+          btnLoadFont.textContent = "[ ✓ HELPME.TTF ]";
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // 3. Modal estilizado para editar URL do GitHub
+      const fecharModal = () => githubModal.classList.add("hidden");
+
+      btnEditGithub.addEventListener("click", () => {
+        inputGithubUrl.value = CONFIG.githubUrl;
+        githubModal.classList.remove("hidden");
+        inputGithubUrl.focus();
+      });
+
+      btnCancelModal.addEventListener("click", fecharModal);
+      btnCloseModal.addEventListener("click", fecharModal);
+
+      githubModal.addEventListener("click", (e) => {
+        if (e.target === githubModal) fecharModal();
+      });
+
+      btnSaveGithub.addEventListener("click", () => {
+        const novaUrl = inputGithubUrl.value.trim();
+        if (novaUrl) {
+          CONFIG.githubUrl = novaUrl.startsWith("http") ? novaUrl : `https://${novaUrl}`;
+          aplicarConfiguracaoGithub();
+          btnEditGithub.textContent = "[ ✓ GITHUB SALVO ]";
+        }
+        fecharModal();
+      });
+
+      // 4. Baixar index.html completo pronto para GitHub Pages (com painel oculto por padrão)
+      btnDownloadHtml.addEventListener("click", () => {
+        const cloneDoc = document.documentElement.cloneNode(true);
+
+        // Garante que o link do GitHub atualizado fique gravado no HTML exportado
+        const exportedLink = cloneDoc.querySelector("#github-profile-link");
+        if (exportedLink) exportedLink.setAttribute("href", CONFIG.githubUrl);
+
+        // Oculta o painel de edição e o modal por padrão no arquivo baixado
+        const exportedControls = cloneDoc.querySelector("#config-controls");
+        const exportedShowBtn = cloneDoc.querySelector("#btn-show-dock");
+        const exportedModal = cloneDoc.querySelector("#github-modal");
+
+        if (exportedControls) exportedControls.classList.add("hidden");
+        if (exportedShowBtn) exportedShowBtn.classList.remove("hidden");
+        if (exportedModal) exportedModal.classList.add("hidden");
+
+        // Atualiza a constante CONFIG dentro do script exportado
+        const scripts = cloneDoc.querySelectorAll("script");
+        scripts.forEach((sc) => {
+          if (sc.textContent.includes("githubUrl:")) {
+            sc.textContent = sc.textContent.replace(
+              /githubUrl:\s*"[^"]*"/,
+              `githubUrl: "${CONFIG.githubUrl.replace(/"/g, '\\"')}"`
+            );
+          }
+        });
+
+        const finalHtml = "<!DOCTYPE html>\n" + cloneDoc.outerHTML;
+        const blob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });
+        const downloadUrl = URL.createObjectURL(blob);
+
+        const a = document.createElement("a");
+        a.href = downloadUrl;
+        a.download = "index.html";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(downloadUrl);
+      });
+
+      // 5. Ocultar / Reexibir barra na visualização atual
+      btnHideDock.addEventListener("click", () => {
+        configControls.classList.add("hidden");
+        btnShowDock.classList.remove("hidden");
+      });
+
+      btnShowDock.addEventListener("click", () => {
+        btnShowDock.classList.add("hidden");
+        configControls.classList.remove("hidden");
+      });
+    }
+  </script>
+</body>
+</html>
